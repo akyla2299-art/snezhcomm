@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4ece4;
+  --color-sheet: #fffaf6;
+  --color-ink: #24181c;
+  --color-muted: #8d736c;
+  --color-rose: #c45b6a;
+  --color-rose-deep: #8f3548;
+  --color-line: #e6d9d0;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-rose) 35%, white);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(2rem, 110vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-0.4rem);
+  }
+  70% {
+    transform: translateX(0.4rem);
+  }
+}
+
+@keyframes bars {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.step-in {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.shake {
+  animation: shake-x 0.38s ease;
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  width: 0.55rem;
+  height: 0.75rem;
+  border-radius: 70% 10% 70% 10%;
+  background: color-mix(in srgb, var(--color-rose) 78%, white);
+  opacity: 0.8;
+  animation: petal-fall linear infinite;
+  pointer-events: none;
+}
+
+.wave > span {
+  display: block;
+  width: 0.18rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--color-rose-deep);
+  transform-origin: center;
+  animation: bars 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in,
+  .shake,
+  .petal,
+  .wave > span {
+    animation: none;
+  }
+
+  .petal {
+    display: none;
+  }
+}
